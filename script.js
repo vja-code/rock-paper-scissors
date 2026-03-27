@@ -49,11 +49,15 @@ function playRound(humanChoice,computerChoice){
             break;
         case 1: 
             return `You win! ${humanChoice} beats ${computerChoice}`;
+            humanScore++;
             break;
         case 2:
             return `Yo lose! ${humanChoice} loses to ${computerChoice}`
+            computerScore++
             break;
     }
 };
 
 console.log(playRound(getHumanChoice(),getComputerChoice()));
+
+
