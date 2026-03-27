@@ -28,11 +28,32 @@ function getHumanChoice(){
     return h_choice;
 }    
 
-console.log(getHumanChoice());
-
 let humanScore = 0;
 let computerScore = 0;
 
-function playRound(humanChoice, computerChoice){
+const translator = {
+    "rock": 1,
+    "paper": 2,
+    "scissors": 3
+};
 
-}
+function playRound(humanChoice,computerChoice){ 
+    let c_Int = translator[computerChoice]
+    let h_Int = translator[humanChoice]
+
+    const result = (((c_Int - h_Int) + 3) % 3);
+
+    switch (result){
+        case 0: 
+            return `It'a tie! You both chose ${humanChoice}`;
+            break;
+        case 1: 
+            return `You win! ${humanChoice} beats ${computerChoice}`;
+            break;
+        case 2:
+            return `Yo lose! ${humanChoice} loses to ${computerChoice}`
+            break;
+    }
+};
+
+console.log(playRound(getHumanChoice(),getComputerChoice()));
